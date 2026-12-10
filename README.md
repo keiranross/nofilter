@@ -21,12 +21,10 @@
 > has them yet: on VISE v0.3.2 or older the script writes one line to
 > `vise.log` and does nothing.
 >
-> Build VISE from the `main` branch of my fork,
-> **[keiranross/VISE](https://github.com/keiranross/VISE)**: it's official VISE
-> plus [VISE pull request #140](https://github.com/letilav0/VISE/pull/140),
-> which adds the natives, and it builds and installs the same way as official
-> VISE (see its README). Once a VISE release has the natives, you won't need
-> to build it yourself.
+> Build VISE from the `main` branch of
+> **[letilav0/VISE](https://github.com/letilav0/VISE)** and install it as its
+> README says. Once a VISE release has the natives, you won't need to build it
+> yourself.
 
 GTA VI lays a few screen effects over the picture: a vignette that darkens the
 edges and the top of the screen, and a warm yellow-green tint. No Filter holds
