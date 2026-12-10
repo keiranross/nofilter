@@ -6,6 +6,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/keiranross/nofilter/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/keiranross/nofilter?style=flat-square&color=2b3240&label=release"></a>
   <img alt="GTA VI 1.0.2.1" src="https://img.shields.io/badge/GTA%20VI-1.0.2.1-E81B2C?style=flat-square">
   <img alt="Built for VISE" src="https://img.shields.io/badge/built%20for-VISE-2160F0?style=flat-square">
   <img alt="One Luau script" src="https://img.shields.io/badge/Luau-one%20script-2b3240?style=flat-square">
@@ -40,8 +41,9 @@ You need GTA VI **1.0.2.1** on PC and a VISE with the timecycle natives (see the
 note above).
 
 1. Install VISE into your game folder by following its README.
-2. Download `nofilter.luau` and copy it into the `scripts` folder VISE loads
-   Luau scripts from.
+2. Download `nofilter.luau` from the
+   [latest release](https://github.com/keiranross/nofilter/releases/latest)
+   and copy it into the `scripts` folder VISE loads Luau scripts from.
 3. Start the game, or carry on playing: VISE loads the script at once.
 
 To have the game's filters back, delete `nofilter.luau`. The script gives every
