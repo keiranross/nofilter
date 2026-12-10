@@ -15,14 +15,18 @@
 
 ---
 
-> [!IMPORTANT]
-> **No Filter needs a VISE newer than v0.3.2.** It uses VISE's timecycle
-> natives (`VISE::_SET_TIMECYCLE_VAR_OVERRIDE` and two others), which are merged
-> into VISE's `main` branch but aren't in a release yet. Until the next VISE
-> release, build VISE from source from
-> **[its `main` branch](https://github.com/letilav0/VISE)** (see its README).
-> On VISE v0.3.2 or older the script writes one line to `vise.log` and does
-> nothing.
+> [!WARNING]
+> **No Filter doesn't work with official VISE yet.** It needs VISE's timecycle
+> natives (`VISE::_SET_TIMECYCLE_VAR_OVERRIDE` and two others), which are in
+> [VISE pull request #140](https://github.com/letilav0/VISE/pull/140) and
+> aren't merged yet. On official VISE the script writes one line to `vise.log`
+> and does nothing.
+>
+> If you want it working now, build VISE from the `main` branch of my fork,
+> **[keiranross/VISE](https://github.com/keiranross/VISE)**: it's official VISE
+> plus that pull request, built and installed the same way as official VISE
+> (see its README). Once #140 is merged, official VISE built from source will
+> have the natives too, and so will its next release.
 
 GTA VI lays a few screen effects over the picture: a vignette that darkens the
 edges and the top of the screen, and a warm yellow-green tint. No Filter holds
@@ -33,8 +37,8 @@ true/false setting at the top of the file.
 
 ## Install
 
-You need GTA VI **1.0.2.1** on PC and a VISE newer than v0.3.2 (see the note
-above).
+You need GTA VI **1.0.2.1** on PC and a VISE with the timecycle natives (see the
+note above).
 
 1. Install VISE into your game folder by following its README.
 2. Download `nofilter.luau` from the
