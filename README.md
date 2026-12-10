@@ -16,17 +16,17 @@
 ---
 
 > [!WARNING]
-> **No Filter doesn't work with official VISE yet.** It needs VISE's timecycle
-> natives (`VISE::_SET_TIMECYCLE_VAR_OVERRIDE` and two others), which are in
-> [VISE pull request #140](https://github.com/letilav0/VISE/pull/140) and
-> aren't merged yet. On official VISE the script writes one line to `vise.log`
-> and does nothing.
+> **No Filter needs VISE built from source.** It uses VISE's timecycle natives
+> (`VISE::_SET_TIMECYCLE_VAR_OVERRIDE` and two others), and no VISE release
+> has them yet: on VISE v0.3.2 or older the script writes one line to
+> `vise.log` and does nothing.
 >
-> If you want it working now, build VISE from the `main` branch of my fork,
+> Build VISE from the `main` branch of my fork,
 > **[keiranross/VISE](https://github.com/keiranross/VISE)**: it's official VISE
-> plus that pull request, built and installed the same way as official VISE
-> (see its README). Once #140 is merged, official VISE built from source will
-> have the natives too, and so will its next release.
+> plus [VISE pull request #140](https://github.com/letilav0/VISE/pull/140),
+> which adds the natives, and it builds and installs the same way as official
+> VISE (see its README). Once a VISE release has the natives, you won't need
+> to build it yourself.
 
 GTA VI lays a few screen effects over the picture: a vignette that darkens the
 edges and the top of the screen, and a warm yellow-green tint. No Filter holds
@@ -37,10 +37,11 @@ true/false setting at the top of the file.
 
 ## Install
 
-You need GTA VI **1.0.2.1** on PC and a VISE with the timecycle natives (see the
-note above).
+You need GTA VI **1.0.2.1** on PC and VISE built from source (see the note
+above).
 
-1. Install VISE into your game folder by following its README.
+1. Build VISE from source and install it into your game folder by following
+   its README.
 2. Download `nofilter.luau` from the
    [latest release](https://github.com/keiranross/nofilter/releases/latest)
    and copy it into the `scripts` folder VISE loads Luau scripts from.
