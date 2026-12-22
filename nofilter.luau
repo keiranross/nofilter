@@ -55,6 +55,10 @@ local SETTINGS = {
 	-- A keyboard key that shows the game's own filters, to compare; press it
 	-- again to have your settings back. "" for none.
 	compare_key = "U",
+
+	-- Shows the game's own tip when the compare key switches the filters.
+	-- true: shown. false: only the line in vise.log.
+	compare_notice = true,
 }
 
 local LOG = "nofilter: "
@@ -326,6 +330,22 @@ local function release_all()
 	held = {}
 end
 
+-- Says on screen what the compare key did, with the game's own tip. It needs no
+-- VISE overlay, so it also shows with frame generation on. The tip before it is
+-- taken away, so quick presses don't queue up.
+local notice_id: number? = nil
+local function notice(text: string)
+	local ui = (vise :: any).gameui
+	if (SETTINGS :: any).compare_notice == false or type(ui) ~= "table" or type(ui.notice) ~= "function" then
+		return
+	end
+	if notice_id ~= nil and type(ui.cancel) == "function" then
+		pcall(ui.cancel, notice_id)
+	end
+	local ok, id = pcall(ui.notice, "tip", "", text, nil, 2.5)
+	notice_id = if ok and type(id) == "number" then id else nil
+end
+
 -- The compare key, pressed since the last tick. Not while a VISE menu has the keys.
 local function compare_pressed(): boolean
 	if COMPARE_KEY == "" or vise.input == nil or vise.input.just_pressed == nil then
@@ -350,10 +370,12 @@ vise.on_tick(function(dt: number)
 		if comparing then
 			release_all()
 			log("compare: the game's own filters (press " .. COMPARE_KEY .. " again for yours)")
+			notice("No Filter: OFF")
 		else
 			hold_all(false)
 			since_set, since_follow = 0, 0
 			log("compare: your settings again")
+			notice("No Filter: ON")
 		end
 	end
 	if comparing then

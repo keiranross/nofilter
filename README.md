@@ -55,6 +55,7 @@ game's filter: `vignette = 0.5` keeps half the vignette.
 | Setting | Default | What it does |
 | :--- | :--- | :--- |
 | `compare_key` | `"U"` | a keyboard key that shows the game's own filters; press it again to have yours back. `""` for none |
+| `compare_notice` | `true` | a short in-game tip, "No Filter: ON" or "No Filter: OFF", when you press the compare key |
 
 Change a value and save the file: VISE reloads the script at once and the
 change shows in the next frame.
